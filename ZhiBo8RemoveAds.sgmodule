@@ -1,0 +1,19 @@
+#!name=直播吧去广告
+#!desc=关闭开屏、信息流、赛程等广告位，移除游戏中心、首页“专家”“AI乐园”“游戏”Tab 和收藏弹窗游戏分类，关闭数据页“专业”栏。脚本沿用 ZhiBo8RemoveAds.js（Surge/Loon 通用 API）。
+#!author=sdualasijia
+#!homepage=https://github.com/sdualasijia/ZhiBo8RemoveAds
+#!category=去广告
+
+[URL Rewrite]
+# 直播吧广告调度接口
+^http:\/\/(47\.111\.8\.123|47\.99\.237\.245):8091\/ - reject-dict
+# 旧缓存可能在配置更新前请求广告，直接返回空对象，避免开屏广告出现
+^https:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads\/ - reject-dict
+^https:\/\/mi\.gdt\.qq\.com\/server_bidding2 - reject-dict
+^https:\/\/opehs\.tanx\.com\/japi - reject-dict
+
+[Script]
+直播吧广告配置清理 = type=http-response,pattern=^https:\/\/a\.qiumibao\.com\/(ios\/config\/|activities\/config\.php|found\/),requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/sdualasijia/ZhiBo8RemoveAds/21dd1aae19f7cdb571904e245ade949acd246eac/ZhiBo8RemoveAds.js
+
+[MITM]
+hostname = %APPEND% a.qiumibao.com, api-access.pangolin-sdk-toutiao.com, mi.gdt.qq.com, opehs.tanx.com
