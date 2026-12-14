@@ -1,0 +1,8 @@
+#!name=余杭人才码签到
+#!desc=每日 00:01 多账户自动签到。token 在 BoxJs 填写（键 yuhang_talent_old_tokens，多个用 @ 分隔，顺序对应脚本内 names）。需另装 BoxJs 模块。
+#!author=sdualasijia
+#!homepage=https://github.com/sdualasijia/LoonResources
+#!category=签到
+
+[Script]
+余杭人才码签到 = type=cron,cronexp=1 0 * * *,wake-system=1,timeout=120,script-path=https://raw.githubusercontent.com/sdualasijia/LoonResources/main/yuhang_talent_sign_multi.js
